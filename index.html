@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe5ed">
+    <title>A Little Gift For Yuni 🌻</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MUSIK -->
+    <audio id="music" loop>
+        <source src="musik/terima_kasih_cinta.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-button" id="musicButton" type="button" aria-label="Putar atau jeda musik">
+        🎵 Putar Musik
+    </button>
+
+    <!-- ANIMASI -->
+    <div id="floating-container"></div>
+
+    <!-- PEMBUKA -->
+    <section class="hero" id="hero">
+        <div class="sunflower sunflower-one">🌻</div>
+        <div class="sunflower sunflower-two">🌻</div>
+
+        <div class="hero-content">
+            <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+
+            <h1>Hai, Yuni! <span>💗</span></h1>
+
+            <p class="hero-description">
+                Aku punya sesuatu yang spesial untukmu.
+                Sesuatu kecil yang dibuat dengan penuh rasa sayang.
+            </p>
+
+            <p class="hero-note">
+                Just for you, my sunflower 🌻
+            </p>
+
+            <button class="primary-button" onclick="startWebsite()">
+                Buka Hadiahmu 💌
+            </button>
+
+            <div class="flower-decoration">🌷 🌻 🌷</div>
+        </div>
+    </section>
+
+    <!-- KONTEN WEBSITE -->
+    <main id="main-content" class="hidden">
+
+        <!-- SURAT CINTA -->
+        <section class="section letter-section" id="letter">
+            <p class="eyebrow">A LETTER FOR YOU</p>
+
+            <h2>Surat Kecil Untuk Yuni 💌</h2>
+
+            <p class="section-description">
+                Ada beberapa hal yang ingin aku sampaikan.
+                Coba buka amplop ini ya.
+            </p>
+
+            <div class="envelope" id="envelope" onclick="openLetter()">
+                <div class="envelope-back"></div>
+
+                <div class="letter-paper">
+                    <span>Dear Yuni 🌻</span>
+                    <p>You're my favorite person.</p>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-heart">♥</div>
+            </div>
+
+            <p class="click-note" id="letterHint">
+                Klik amplop untuk membuka surat ❤️
+            </p>
+
+            <div class="letter-content hidden" id="letterContent">
+                <div class="letter-heading">Dear Yuni, 🌻</div>
+
+                <p>
+                    Hai Yuni, aku mungkin bukan seseorang yang
+                    pandai memberikan hadiah yang mewah.
+                    Tapi kali ini aku ingin memberikan sesuatu
+                    yang berbeda untukmu.
+                </p>
+
+                <p>
+                    Aku ingin berterima kasih karena sudah hadir
+                    dalam hidupku. Kehadiranmu memberikan banyak
+                    warna dan cerita yang indah.
+                </p>
+
+                <p>
+                    Seperti bunga matahari yang selalu mencari
+                    cahaya, aku berharap kamu selalu menemukan
+                    alasan untuk tersenyum dan bahagia.
+                </p>
+
+                <p>
+                    Jangan pernah merasa bahwa dirimu tidak
+                    berharga di hidupku. Kamu adalah seseorang yang spesial
+                    dan pantas mendapatkan banyak hal baik dariku.
+                </p>
+
+                <p>
+                    Terima kasih.
+                    Semoga kita bisa terus menciptakan banyak
+                    kenangan indah bersama.
+                </p>
+
+
+                <p>
+                    tunggu rabil di makasar yuni
+                </p>
+
+                <div class="letter-signature">
+                    With love,<br>
+                    Someone who cares about you ❤️
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERI -->
+        <section class="section gallery-section" id="gallery">
+            <p class="eyebrow">OUR LITTLE MEMORIES</p>
+
+            <h2>PAP IMUT YUNI 📸</h2>
+
+            <p class="section-description">
+                Beberapa foto yang ingin aku simpan selamanya.
+            </p>
+
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="images/foto1.jpeg" alt="Kenangan pertama">
+                    <p> Beautiful  🌷</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/foto2.jpeg" alt="Kenangan kedua">
+                    <p>Sweet  💗</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="images/foto3.jpeg" alt="Kenangan ketiga">
+                    <p>My Favorite  🌻</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN ALASAN -->
+        <section class="section reasons-section">
+            <p class="eyebrow">A FEW LITTLE THINGS</p>
+
+            <h2>Kenapa Kamu Spesial? 💕</h2>
+
+            <div class="reason-grid">
+                <div class="reason-card">
+                    <div>🌻</div>
+                    <h3>Senyummu</h3>
+                    <p>Senyummu bisa membuat hari biasa terasa istimewa.</p>
+                </div>
+
+                <div class="reason-card">
+                    <div>💗</div>
+                    <h3>Kehadiranmu</h3>
+                    <p>Kamu membawa warna dalam cerita hidupku.</p>
+                </div>
+
+                <div class="reason-card">
+                    <div>✨</div>
+                    <h3>Dirimu</h3>
+                    <p>Aku suka kamu karena kamu Beda Dari Yang Lain.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KOTAK HADIAH -->
+        <section class="section gift-section">
+            <p class="eyebrow">A SPECIAL SURPRISE</p>
+
+            <h2>Ada Hadiah Untukmu! 🎁</h2>
+
+            <p class="section-description">
+                Aku menyimpan sesuatu di dalam kotak ini.
+                Coba buka, ya!
+            </p>
+
+            <div class="gift-box" id="giftBox" onclick="openGift()">
+                <div class="gift-lid" id="giftLid">
+                    <div class="gift-bow">🎀</div>
+                </div>
+
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                </div>
+            </div>
+
+            <p class="click-note" id="giftHint">
+                Klik kotaknya untuk membuka hadiah 💝
+            </p>
+
+            <div class="gift-message hidden" id="giftMessage">
+                <p class="gift-kicker">A BOUQUET FOR YOU</p>
+                <h2>Untuk Yuni 🌻</h2>
+
+                <div class="bouquet-photo-wrap">
+                    <img
+                        class="bouquet-photo"
+                        src="images/buket-sunflower.png"
+                        alt="Buket tiga bunga matahari dengan pembungkus pink"
+                    >
+                </div>
+
+                <div class="gift-note">
+                    <p class="gift-note-title">A little note for you</p>
+                    <p>
+                        Terima kasih sudah hadir dan menjadi bagian indah
+                        dalam hidupku. Semoga buket kecil ini bisa membuat
+                        harimu lebih berwarna.
+                    </p>
+                    <p>
+                        Tetaplah menjadi Yuni yang aku kenal.
+                        Semoga kamu selalu menemukan alasan untuk tersenyum.
+                    </p>
+                    <p class="gift-signature">With love,<br><strong>Rabil ❤️</strong></p>
+                </div>
+            </div>
+        </section>
+
+       
+<!-- PERTANYAAN ROMANTIS -->
+<section class="section question-section">
+
+    <p class="eyebrow">ONE LITTLE QUESTION</p>
+
+    <h2>Aku Mau Tanya Sesuatu... 💗</h2>
+
+    <!-- PERTANYAAN PERTAMA -->
+    <div class="question-card" id="questionCard">
+
+        <div class="question-flower">🌻</div>
+
+        <h3>
+            Yuni, apakah kamu suka dengan hadiah kecil
+            yang aku buat ini?
+        </h3>
+
+        <div class="answer-buttons">
+
+            <button class="answer-button yes-button"
+                onclick="answerQuestion('yes')">
+                Suka banget! 💗
+            </button>
+
+            <button class="answer-button no-button"
+                onclick="answerQuestion('no')">
+                Biasa aja 🙈
+            </button>
+
+        </div>
+    </div>
+<!-- Intro pertanyaan terakhir -->
+<div id="questionIntro" class="question-intro hidden">
+    <div class="sunflower-animation">🌻</div>
+
+    <p class="intro-small">A LITTLE MOMENT FOR YOU</p>
+
+    <h2 id="introText">Yuni...</h2>
+
+    <p class="intro-message">
+        There's something I want to ask you.
+    </p>
+</div>
+    <!-- PERTANYAAN KEDUA -->
+    <div class="question-card hidden" id="loveQuestion">
+
+        <div class="question-flower">🌻</div>
+
+        <h2>One More Question...</h2>
+
+        <h3>
+            Yuni, maukah kamu menjadi pacarku?
+        </h3>
+
+        <p class="section-description">
+            Aku ingin kita membuat lebih banyak cerita
+            dan kenangan indah bersama. ❤️
+        </p>
+
+       <div class="answer-buttons">
+    <button class="answer-button yes-button" onclick="loveAnswer('yes')">
+        Iya, aku mau ❤️
+    </button>
+
+    <button class="answer-button no-button" id="noButton"
+        onmouseover="runAway()" onclick="runAway()">
+        Maaf, belum bisa 🥺
+    </button>
+</div>
+
+    </div>
+
+    <!-- HASIL JAWABAN -->
+    <div class="answer-result hidden" id="answerResult">
+
+        <div class="result-heart">💗</div>
+
+        <h2 id="resultTitle">Thank You, Yuni!</h2>
+
+        <p id="answerText"></p>
+
+        <p>Semoga kamu selalu bahagia. 🌻</p>
+
+    </div>
+
+</section>
+
+        <!-- PENUTUP -->
+        <section class="closing-section">
+            <div class="closing-flower">🌻</div>
+
+            <p class="eyebrow">MADE WITH LOVE</p>
+
+            <h2>Thank You, Yuni 💗</h2>
+
+            <p>
+                Ini mungkin hanya sebuah website sederhana,
+                tetapi setiap bagiannya dibuat khusus untukmu.
+            </p>
+
+            <h3>
+                You will always be my favorite sunflower.
+            </h3>
+
+            <div class="closing-decoration">
+                🌷 💗 🌻 💗 🌷
+            </div>
+
+            <button class="back-button" onclick="backToTop()">
+                Kembali ke Atas ↑
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        Made with ❤️ just for Yuni
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
