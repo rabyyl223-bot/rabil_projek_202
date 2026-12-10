@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe5ed">
+  <title>Admin Jawaban Yuni</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { min-height:100vh; padding:36px 16px; background:linear-gradient(135deg,#fff0f5,#fffaf0); }
+    .admin-wrap { max-width:900px; margin:0 auto; }
+    .admin-panel { background:#fff; border:1px solid #f5d7e1; border-radius:22px; padding:28px; box-shadow:0 10px 30px #b95b7d16; }
+    .admin-panel h1 { color:#c95783; margin-bottom:8px; }
+    .admin-sub { margin-bottom:22px; line-height:1.6; }
+    .admin-form { display:grid; gap:12px; max-width:420px; }
+    .admin-form input { width:100%; padding:13px 14px; border:1px solid #efc5d4; border-radius:12px; font:inherit; }
+    .admin-btn { border:0; border-radius:24px; padding:12px 20px; color:#fff; background:#cf6f93; cursor:pointer; font:inherit; }
+    .admin-btn.secondary { background:#fce5ed; color:#a65d7c; }
+    .admin-message { min-height:24px; margin-top:10px; color:#a65375; }
+    .response-list { display:grid; gap:14px; margin-top:22px; }
+    .response-card { border:1px solid #f3d5df; border-radius:16px; padding:18px; background:#fffafb; }
+    .response-card h3 { color:#a65375; margin-bottom:8px; }
+    .response-card p { line-height:1.7; margin:5px 0; overflow-wrap:anywhere; }
+    .response-date { color:#987b85; font-size:13px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .hidden { display:none !important; }
+    @media(max-width:600px){ .admin-panel{padding:21px 16px;} }
+  </style>
+</head>
+<body>
+  <main class="admin-wrap">
+    <section class="admin-panel">
+      <p class="eyebrow">PRIVATE PAGE</p>
+      <h1>Jawaban Yuni 🌻</h1>
+      <p class="admin-sub">Halaman pribadi untuk melihat jawaban dan harapan yang dikirim melalui website Kado Untuk Yuni.</p>
+
+      <div id="loginArea">
+        <form class="admin-form" id="loginForm">
+          <input id="email" type="email" placeholder="Email admin" autocomplete="username" required>
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button class="admin-btn" type="submit">Masuk sebagai Admin</button>
+        </form>
+      </div>
+
+      <div id="dataArea" class="hidden">
+        <div class="toolbar">
+          <button class="admin-btn" id="refreshButton" type="button">Muat ulang jawaban</button>
+          <button class="admin-btn secondary" id="logoutButton" type="button">Keluar</button>
+        </div>
+        <div id="adminMessage" class="admin-message" role="status"></div>
+        <div id="responseList" class="response-list"></div>
+      </div>
+      <p id="loginMessage" class="admin-message" role="status"></p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    const loginArea = document.getElementById('loginArea');
+    const dataArea = document.getElementById('dataArea');
+    const loginMessage = document.getElementById('loginMessage');
+    const adminMessage = document.getElementById('adminMessage');
+    const responseList = document.getElementById('responseList');
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'
+      })[ch]);
+    }
+    function showLoggedIn(isLoggedIn) {
+      loginArea.classList.toggle('hidden', isLoggedIn);
+      dataArea.classList.toggle('hidden', !isLoggedIn);
+    }
+    async function loadResponses() {
+      adminMessage.textContent = 'Memuat jawaban...';
+      const { data, error } = await window.kadoSupabase
+        .from('yuni_responses')
+        .select('submission_id, question_key, answer, hope, created_at')
+        .order('created_at', { ascending: false });
+      if (error) {
+        adminMessage.textContent = 'Gagal memuat: ' + error.message;
+        return;
+      }
+      const grouped = new Map();
+      for (const row of data) {
+        if (!grouped.has(row.submission_id)) grouped.set(row.submission_id, {});
+        const item = grouped.get(row.submission_id);
+        if (!item[row.question_key]) item[row.question_key] = row;
+      }
+      if (!grouped.size) {
+        responseList.innerHTML = '<p>Belum ada jawaban yang masuk.</p>';
+      } else {
+        responseList.innerHTML = Array.from(grouped.entries()).map(([id, item], index) => {
+          const latest = [item.harapan, item.menjadi_pacar, item.hadiah]
+            .filter(Boolean).sort((a,b) => new Date(b.created_at) - new Date(a.created_at))[0];
+          const date = latest ? new Date(latest.created_at).toLocaleString('id-ID') : '-';
+          return `<article class="response-card">
+            <h3>Jawaban #${index + 1}</h3>
+            <p class="response-date">Terakhir dikirim: ${escapeHTML(date)}</p>
+            <p><strong>Pendapat tentang hadiah:</strong> ${escapeHTML(item.hadiah?.answer || 'Belum dijawab')}</p>
+            <p><strong>Jawaban hubungan:</strong> ${escapeHTML(item.menjadi_pacar?.answer || 'Belum dijawab')}</p>
+            <p><strong>Harapan / pesan:</strong><br>${escapeHTML(item.harapan?.hope || 'Belum ada pesan').replace(/\n/g,'<br>')}</p>
+          </article>`;
+        }).join('');
+      }
+      adminMessage.textContent = `Berhasil memuat ${grouped.size} kiriman.`;
+    }
+
+    if (!window.kadoSupabase) {
+      loginMessage.textContent = 'Konfigurasi Supabase belum diisi. Lengkapi supabase-config.js terlebih dahulu.';
+      document.querySelector('.admin-form').classList.add('hidden');
+    } else {
+      window.kadoSupabase.auth.getSession().then(({ data }) => {
+        const loggedIn = !!data.session;
+        showLoggedIn(loggedIn);
+        if (loggedIn) loadResponses();
+      });
+      window.kadoSupabase.auth.onAuthStateChange((_event, session) => {
+        showLoggedIn(!!session);
+        if (session) loadResponses();
+      });
+      document.getElementById('loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        loginMessage.textContent = 'Memeriksa akun...';
+        const { error } = await window.kadoSupabase.auth.signInWithPassword({
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value
+        });
+        loginMessage.textContent = error ? 'Gagal masuk: ' + error.message : '';
+      });
+      document.getElementById('refreshButton').addEventListener('click', loadResponses);
+      document.getElementById('logoutButton').addEventListener('click', async () => {
+        await window.kadoSupabase.auth.signOut();
+        responseList.innerHTML = '';
+        loginMessage.textContent = 'Kamu sudah keluar.';
+      });
+    }
+  </script>
+</body>
+</html>

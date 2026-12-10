@@ -117,7 +117,7 @@
 
 
                 <p>
-                    tunggu rabil di makasar yuni
+                    tunggu rabil di makasar 
                 </p>
 
                 <div class="letter-signature">
@@ -131,7 +131,7 @@
         <section class="section gallery-section" id="gallery">
             <p class="eyebrow">OUR LITTLE MEMORIES</p>
 
-            <h2>PAP IMUT YUNI 📸</h2>
+            <h2> 📸</h2>
 
             <p class="section-description">
                 Beberapa foto yang ingin aku simpan selamanya.
@@ -319,6 +319,16 @@
 
         <p>Semoga kamu selalu bahagia. 🌻</p>
 
+        <div class="hope-form">
+            <label for="hopeMessage">Ada harapan atau pesan yang ingin Yuni sampaikan untuk Rabil?</label>
+            <textarea id="hopeMessage" rows="4" maxlength="1500"
+                placeholder="Tulis harapan atau pesanmu di sini... 💗"></textarea>
+            <button class="answer-button yes-button" id="saveHopeButton" type="button" onclick="saveHope()">
+                Kirim Harapan 💌
+            </button>
+            <p id="saveStatus" class="save-status" role="status" aria-live="polite"></p>
+        </div>
+
     </div>
 
 </section>
@@ -355,6 +365,9 @@
         Made with ❤️ just for Yuni
     </footer>
 
+    <!-- Supabase: konfigurasi di supabase-config.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

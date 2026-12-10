@@ -128,6 +128,9 @@ function openGift() {
 
 // PERTANYAAN PERTAMA
 function answerQuestion(answer) {
+    // Simpan jawaban pertama tanpa menunda animasi transisi.
+    saveToDatabase("hadiah", answer === "yes" ? "Suka banget!" : "Biasa aja");
+
     const card = document.getElementById("questionCard");
     const intro = document.getElementById("questionIntro");
     const loveQuestion = document.getElementById("loveQuestion");
@@ -157,6 +160,9 @@ function answerQuestion(answer) {
 
 // PERTANYAAN MENJADI PACAR
 function loveAnswer(answer) {
+
+    // Simpan jawaban kedua tanpa mengubah animasi hasil.
+    saveToDatabase("menjadi_pacar", answer === "yes" ? "Iya, aku mau" : "Maaf, belum bisa");
 
     const loveQuestion = document.getElementById("loveQuestion");
     const result = document.getElementById("answerResult");
@@ -199,6 +205,77 @@ function loveAnswer(answer) {
 
 }
 
+
+
+// ==================================
+// 5A. PENYIMPANAN JAWABAN & HARAPAN
+// ==================================
+
+// Satu ID anonim dipakai untuk mengelompokkan jawaban dari satu pengunjung.
+function getSubmissionId() {
+    let id = localStorage.getItem("kadoYuniSubmissionId");
+    if (!id) {
+        id = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : "xxxxxxxxyxxx4xxxyxxxyxxxxxxxxxxx".replace(/[xy]/g, c => {
+                const r = Math.random() * 16 | 0;
+                return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+            });
+        localStorage.setItem("kadoYuniSubmissionId", id);
+    }
+    return id;
+}
+
+async function saveToDatabase(question, answer, hope = null) {
+    try {
+        if (!window.kadoSupabase) {
+            console.warn("Supabase belum dikonfigurasi. Jawaban belum dikirim ke database.");
+            return false;
+        }
+        const { error } = await window.kadoSupabase
+            .from("yuni_responses")
+            .insert({
+                submission_id: getSubmissionId(),
+                question_key: question,
+                answer: answer,
+                hope: hope
+            });
+        if (error) throw error;
+        return true;
+    } catch (error) {
+        console.error("Gagal menyimpan jawaban:", error.message || error);
+        return false;
+    }
+}
+
+async function saveHope() {
+    const field = document.getElementById("hopeMessage");
+    const button = document.getElementById("saveHopeButton");
+    const status = document.getElementById("saveStatus");
+    const hope = field.value.trim();
+
+    if (!hope) {
+        status.textContent = "Tulis harapan atau pesan terlebih dahulu ya. 💗";
+        field.focus();
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Menyimpan...";
+    status.textContent = "Mengirim pesanmu...";
+
+    const saved = await saveToDatabase("harapan", "Pesan harapan dari Yuni", hope);
+
+    if (saved) {
+        status.textContent = "Harapanmu berhasil disimpan. Terima kasih, Yuni! ❤️";
+        field.disabled = true;
+        button.textContent = "Terkirim ❤️";
+    } else {
+        status.textContent = "Belum berhasil tersimpan. Periksa koneksi atau konfigurasi database, lalu coba lagi.";
+        button.disabled = false;
+        button.textContent = "Coba Kirim Lagi 💌";
+    }
+}
 
 
 // ==================================
